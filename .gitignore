@@ -1,0 +1,15 @@
+# macOS / Windows clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
