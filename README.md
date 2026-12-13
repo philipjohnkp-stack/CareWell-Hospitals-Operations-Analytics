@@ -76,10 +76,35 @@ Obstetrics & Gynecology, ENT, Dental.
 | P3 | Dates in `YYYY-MM-DD` vs `DD/MM/YYYY` format | appointments |
 | P4 | `consult_end_time` earlier than `consult_start_time` (swapped times) | appointments |
 | P5 | Inconsistent `gender` and `city` values (e.g. `F` / `female`, `BENGALURU` / `Bengaluru`) | patients |
-| P6 | Patients registered twice (same phone + date of birth) | patients |
+| P6 | Patients registered twice (same phone + full name) | patients |
 | P7 | Invoices with missing totals, negative discounts, or orphan appointment links | invoices |
 
-Results: _TBD_
+### Results (checked against the program's Checkpoint 2)
+
+| Check | Expected | Found in raw data | Status |
+|---|---|---|---|
+| P1 Status spellings | 13 | — | ⏳ needs `raw_appointments` |
+| P2 Duplicate appointment rows | 240 | — | ⏳ needs `raw_appointments` |
+| P3 Dates in `DD/MM/YYYY` | 4,152 | — | ⏳ needs `raw_appointments` |
+| P4 Swapped consult times | 60 | — | ⏳ needs `raw_appointments` |
+| P5 Gender / city spellings | — | 6 gender spellings for 2 values; 19 city spellings for 11 cities | ✅ found |
+| P6 Duplicate patient registrations | 600 | 600 | ✅ match |
+| P7 Missing totals / negative discounts / orphans | 420 / 35 / 45 | 420 / 35 / — | ✅ 2 of 3 match; orphans need `raw_appointments` |
+| Average wait, completed visits | 19.0 min | — | ⏳ needs `raw_appointments` |
+
+> **P6 key:** matching on phone + date of birth finds only 592, because 438 patients have no
+> date of birth; phone alone finds 602, because 2 phone numbers are shared by different people.
+> Phone + full name (or full name + date of birth) gives exactly 600.
+
+**Expected clean tables**
+
+| Clean table | Expected rows | Raw rows | Status |
+|---|---|---|---|
+| `patients` | 40,000 | 40,600 | ✅ 40,600 − 600 duplicates |
+| `appointments` | 115,027 (Completed 99,684 · No-Show 9,568 · Cancelled 5,775) | 115,267 | ⏳ file to be added; 115,267 − 240 duplicates = 115,027 |
+| `admissions` | 33,062 | 33,062 | ✅ no rows removed |
+| `invoices` | 132,602 | 132,647 | ✅ consistent: 132,647 − 45 orphans; 99,684 OPD invoices = Completed visits |
+| `insurance_claims` | 24,894 | 24,905 | ⏳ 11 claims expected to drop with the orphan invoices (to confirm) |
 
 ---
 
