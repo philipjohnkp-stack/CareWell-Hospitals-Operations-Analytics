@@ -1,102 +1,149 @@
 # 🏥 CareWell Hospitals – Operation Analytics
+### Multi-Hospital Healthcare Dataset — End-to-End SQL, Python & Power BI Project
 
-### End-to-End Healthcare Operations Analysis with SQL, Python, Excel & Power BI
-
-> 🚧 **Work in progress.** Sections marked _TBD_ will be filled in as the analysis is completed.
-
----
+> 🚧 **In progress.** The dataset and project structure are in place; analysis results will be
+> added to each section as they are completed.
 
 ## 📌 Overview
 
-This project analyses the day-to-day operations of **CareWell Hospitals** to find where
-patient flow, staffing, and resource use can be improved. It covers the full data pipeline:
-raw data ingestion and cleaning in **SQL**, exploratory and predictive analysis in **Python**,
-quick-look reporting in **Excel**, and interactive dashboards in **Power BI** / **Tableau**.
+This project is a business intelligence case study on the operations of **CareWell Hospitals**,
+a chain of 8 hospitals across 6 Indian cities. It covers the full data pipeline — from loading
+raw hospital exports into a SQL database and cleaning them, through exploratory analysis and
+modeling in Python, to an executive-facing Power BI dashboard with operational recommendations.
 
-## 🎯 Business Questions
+The raw exports contain **12 planted data-quality problems** (inconsistent spellings, duplicate
+records, mixed date formats, swapped times, missing and negative amounts, orphan records) that
+must be found and fixed before any analysis — just like real hospital data.
 
-1. How long do patients wait, and where are the bottlenecks?
-2. How are beds, wards, and doctors being used across departments?
-3. Which departments drive the most admissions, readmissions, and revenue?
-4. Can we forecast patient volume to plan staffing ahead of demand?
+---
 
-## 🗂️ Dataset
-
-| Item | Details |
-|---|---|
-| Source | _TBD_ |
-| Records | _TBD_ |
-| Key tables | Patients, Doctors, Departments, Admissions, Appointments, Billing |
-| Time period | _TBD_ |
-
-## 🛠️ Tools & Skills
-
-| Tool | Used for |
-|---|---|
-| **SQL** (MySQL) | Data cleaning, joins, aggregations, window functions, EDA |
-| **Python** (pandas, matplotlib, scikit-learn) | Deeper analysis and forecasting |
-| **Excel** | Pivot tables, quick KPIs |
-| **Power BI / Tableau** | Interactive operations dashboard |
-
-## 📁 Project Structure
+## 🗂️ Project Structure
 
 ```
-CareWell_Hospitals_Operation_Analytics/
-├── Data/
-│   ├── raw/            # Original data (unchanged)
-│   └── cleaned/        # Cleaned data ready for analysis
-├── SQL_EDA/            # SQL scripts: cleaning + exploratory analysis
-├── Python_Modeling/    # Jupyter notebooks: analysis & forecasting
-├── Excel/              # Pivot tables and KPI workbook
-├── Power_BI/           # Power BI dashboard (.pbix)
-├── Tableau/            # Tableau workbook (.twbx)
-├── Presentation/       # Final slide deck
-├── Images/             # Dashboard screenshots and charts used in this README
-└── README.md
+├── Dataset/
+│   ├── hospitals.csv                # 8 hospitals: city, state, beds, OPD rooms
+│   ├── departments.csv              # 8 clinical departments
+│   ├── doctors.xlsx                 # 77 doctors: department, hospital, fee, employment type
+│   ├── raw_patients.xlsx            # Patient registrations (raw, uncleaned)
+│   ├── raw_admissions.xlsx          # In-patient admissions (raw)
+│   ├── raw_invoices.csv             # OPD and IPD invoices (raw)
+│   └── raw_insurance_claims.xlsx    # Insurance claims and settlements (raw)
+│
+├── SQL_EDA/                         # Profiling, cleaning, and exploratory SQL
+├── Python_modeling/                 # Jupyter notebooks: analysis and modeling
+├── Excel/                           # Excel cleaning and pivot-table work
+├── Power_BI/                        # Power BI dashboard (.pbix)
+└── Presentable/                     # Dashboard screenshots and final PDF report
 ```
 
-## 🔄 Workflow
+---
 
-1. **Data ingestion** – load raw files into MySQL.
-2. **Cleaning** – fix data types, duplicates, missing values, and inconsistent labels (`SQL_EDA/`).
-3. **Exploratory analysis** – KPIs by department, doctor, and time period (`SQL_EDA/`, `Python_Modeling/`).
-4. **Modeling** – forecast patient volume and flag readmission risk (`Python_Modeling/`).
-5. **Dashboard** – build an operations dashboard for hospital management (`Power_BI/`, `Tableau/`).
-6. **Recommendations** – summarise findings and actions (`Presentation/`).
+## 📊 Dataset
 
-## 📊 Key KPIs
+| Field | Detail |
+|---|---|
+| Source | CareWell Hospitals training dataset (Data Analyst program) |
+| Hospitals | 8 (Mumbai, Bengaluru ×2, New Delhi, Gurugram, Hyderabad, Pune, Jaipur) |
+| Departments | 8 |
+| Doctors | 77 |
+| Period | January 2024 – December 2025 (admissions) |
+| Tables | 3 master tables + 5 raw operational exports |
 
-- Average patient wait time
-- Average length of stay (ALOS)
-- Bed occupancy rate
-- Readmission rate (30-day)
-- Patients per doctor
-- Revenue by department
+### Tables
 
-## 💡 Key Insights
+| Table | Rows | Key columns |
+|---|---|---|
+| `hospitals` | 8 | `hospital_id`, `hospital_name`, `city`, `state`, `bed_count`, `opd_rooms` |
+| `departments` | 8 | `department_id`, `department_name` |
+| `doctors` | 77 | `doctor_id`, `department_id`, `hospital_id`, `consultation_fee`, `employment_type` |
+| `raw_patients` | 40,600 | `patient_id`, `gender`, `date_of_birth`, `city`, `phone`, `insurance_provider` |
+| `raw_appointments` | 115,267 | `appointment_id`, `status`, `booking_channel`, `check_in_time`, `consult_start_time`, `consult_end_time` — _to be added_ |
+| `raw_admissions` | 33,062 | `admission_id`, `admit_datetime`, `discharge_datetime`, `admission_type`, `diagnosis`, `bed_type` |
+| `raw_invoices` | 132,647 | `invoice_id`, `visit_type`, charges, `discount`, `total_amount`, `payment_mode`, `payment_status` |
+| `raw_insurance_claims` | 24,905 | `claim_id`, `insurer`, `claim_amount`, `approved_amount`, `claim_status`, `rejection_reason` |
 
-_TBD – add 3–5 headline findings with numbers once the analysis is done._
+**Departments:** General Medicine, Pediatrics, Orthopedics, Cardiology, Dermatology,
+Obstetrics & Gynecology, ENT, Dental.
 
-## 📈 Dashboard Preview
+---
 
-_TBD – add a screenshot to `Images/` and link it here:_
-`![Dashboard](Images/dashboard.png)`
+## 🧹 Data Quality Checks
 
-## ✅ Recommendations
+| # | Check | Table |
+|---|---|---|
+| P1 | Distinct appointment status spellings and counts | appointments |
+| P2 | Duplicate `appointment_id` rows | appointments |
+| P3 | Dates in `YYYY-MM-DD` vs `DD/MM/YYYY` format | appointments |
+| P4 | `consult_end_time` earlier than `consult_start_time` (swapped times) | appointments |
+| P5 | Inconsistent `gender` and `city` values (e.g. `F` / `female`, `BENGALURU` / `Bengaluru`) | patients |
+| P6 | Patients registered twice (same phone + date of birth) | patients |
+| P7 | Invoices with missing totals, negative discounts, or orphan appointment links | invoices |
+
+Results: _TBD_
+
+---
+
+## 🔍 Key Findings
+
+_TBD — headline numbers on wait times, no-show rates, bed occupancy, length of stay, revenue by
+hospital/department, and insurance claim rejection rates._
+
+---
+
+## 🛠️ SQL Pipeline
+
+_TBD — the `SQL_EDA/` scripts will cover:_
+- Loading the 8 tables into a `carewell` database (raw tables as text)
+- Profiling checks P1–P7 above
+- Building clean tables: `patients`, `appointments`, `admissions`, `invoices`, `insurance_claims`
+- Exploratory KPIs with joins, CTEs, and window functions
+
+---
+
+## 🤖 Python Analysis
 
 _TBD_
 
-## 🚀 How to Use
+---
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/philipjohnkp-stack/CareWell_Hospitals_Operation_Analytics.git
-   ```
-2. Run the SQL scripts in `SQL_EDA/` in order.
-3. Open the notebooks in `Python_Modeling/`.
-4. Open the dashboard file in `Power_BI/` or `Tableau/`.
+## 📈 Recommendations
+
+_TBD_
+
+---
+
+## ⚙️ Setup & Usage
+
+### Prerequisites
+```
+SQL Server 2022 + SSMS (or MySQL 8.0+)
+Python 3.10+ with Jupyter Notebook
+Power BI Desktop
+```
+
+### Python dependencies
+```bash
+pip install pandas numpy openpyxl matplotlib seaborn scikit-learn
+```
+
+### Load the data
+Import each file in `Dataset/` as a table in a database called `carewell`. Import the `raw_`
+tables with every column as text so the planted problems are preserved for cleaning.
+
+---
+
+## 📁 Data Sources
+
+- **CareWell Hospitals dataset** — synthetic training data provided as part of a Data Analyst
+  program. All patients, doctors, and records are fictional.
+
+---
 
 ## 👤 Author
 
 **Philip John**
-_Data Analyst_ · [GitHub](https://github.com/philipjohnkp-stack)
+Data Analyst — Portfolio Project
+
+---
+
+*All data is synthetic. No real patient information is included.*

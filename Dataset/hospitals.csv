@@ -1,0 +1,9 @@
+﻿hospital_id,hospital_name,city,state,opened_date,bed_count,opd_rooms
+H01,CareWell Andheri,Mumbai,Maharashtra,2016-04-01,42,22
+H02,CareWell Koramangala,Bengaluru,Karnataka,2015-08-15,50,26
+H03,CareWell Indiranagar,Bengaluru,Karnataka,2020-02-01,26,14
+H04,CareWell Saket,New Delhi,Delhi,2017-11-01,46,24
+H05,CareWell Sector 49,Gurugram,Haryana,2021-06-01,28,14
+H06,CareWell Banjara Hills,Hyderabad,Telangana,2018-09-01,36,18
+H07,CareWell Kharadi,Pune,Maharashtra,2024-07-01,22,10
+H08,CareWell Malviya Nagar,Jaipur,Rajasthan,2022-03-01,22,12
