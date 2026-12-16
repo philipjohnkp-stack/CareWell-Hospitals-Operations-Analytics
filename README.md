@@ -1,10 +1,9 @@
 # 🏥 CareWell Hospitals – Operation Analytics
 ### Multi-Hospital Healthcare Dataset — End-to-End SQL, Python & Power BI Project
 
-> ✅ **Analysis complete on the available data.** One input is incomplete: `Dataset/raw_appointments.xlsx` holds
-> 90,610 of the 115,267 appointment rows and almost no No-Show or Cancelled rows. Revenue, visits, inpatient,
-> claims and retention results are reconciled to the program's checkpoints; no-show results wait for the full file
-> (drop it into `Dataset/` and rerun the three scripts below).
+> ✅ **Project complete (final version).** One input was incomplete: the appointments extract held 90,610 of the
+> 115,267 rows and almost no No-Show or Cancelled rows, so it is not committed. Revenue, visits, inpatient, claims
+> and retention results are reconciled to the program's checkpoints; see **Known limitations** below.
 
 ## 📌 Overview
 
@@ -145,6 +144,20 @@ measures, and 3 pages with finding titles — *Revenue up 16% in 2025, led by Ko
 
 Full memo: [`Presentable/findings_memo.pdf`](Presentable/findings_memo.pdf) · deck:
 [`Presentable/CareWell_Board_Review.pptx`](Presentable/CareWell_Board_Review.pptx).
+
+---
+
+## ⚠️ Known limitations
+
+- **No-show analysis (Q2, No-Show Rate)** is not reported: the appointments extract has 3 no-shows instead of 9,568.
+- **Q1, Q3, Q8, Q10, Q11** use the 90,605 completed visits in the extract (plus invoice-rebuilt visits for counts
+  and revenue), so their values are within 1–9% of the guide; the rankings match.
+- **`SQL_EDA/student_workbook.sql`** was written for SQL Server 2022 and not run here (no SQL Server on macOS); the
+  same rules are executed and verified in Python.
+- **The `.pbix` report** is specified in `Power_BI/REPORT_GUIDE.md` but not built (Power BI Desktop is Windows-only).
+
+To complete them: put the full `raw_appointments` file in `Dataset/`, rerun the three scripts below, run the SQL in
+SSMS, and build the report from the guide.
 
 ---
 
