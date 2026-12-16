@@ -1,0 +1,266 @@
+{
+  "appointments_complete": false,
+  "completed_visits_in_file": 90605,
+  "opd_visits_total": 99678,
+  "revenue_cr": {
+    "2024": 210.91,
+    "2025": 245.14
+  },
+  "cp5": {
+    "Total Revenue (₹ Cr)": 245.14,
+    "Revenue YoY %": 16.2,
+    "OPD Visits": 55092,
+    "Admissions": 17919,
+    "No-Show Rate %": 0.0,
+    "ALOS (days)": 4.05,
+    "Readmission Rate %": 10.7
+  },
+  "monthly_revenue_cr": {
+    "2024": [
+      15.71,
+      15.25,
+      15.24,
+      17.45,
+      17.56,
+      16.96,
+      18.71,
+      19.57,
+      19.39,
+      18.4,
+      17.81,
+      18.86
+    ],
+    "2025": [
+      20.03,
+      17.62,
+      20.77,
+      19.5,
+      20.67,
+      19.86,
+      21.51,
+      23.12,
+      21.72,
+      21.0,
+      20.28,
+      19.05
+    ]
+  },
+  "revenue_2025_by_hospital_cr": {
+    "CareWell Koramangala": 46.86,
+    "CareWell Saket": 41.98,
+    "CareWell Andheri": 38.17,
+    "CareWell Banjara Hills": 35.0,
+    "CareWell Sector 49": 26.54,
+    "CareWell Indiranagar": 26.38,
+    "CareWell Malviya Nagar": 15.81,
+    "CareWell Kharadi": 15.31
+  },
+  "occupancy_2025": {
+    "CareWell Indiranagar": 70.0,
+    "CareWell Banjara Hills": 68.7,
+    "CareWell Sector 49": 67.6,
+    "CareWell Koramangala": 67.1,
+    "CareWell Saket": 65.4,
+    "CareWell Andheri": 64.8,
+    "CareWell Malviya Nagar": 60.4,
+    "CareWell Kharadi": 55.2
+  },
+  "wait_by_weekday_koramangala": {
+    "Monday": 20.6,
+    "Tuesday": 20.5,
+    "Wednesday": 20.6,
+    "Thursday": 20.7,
+    "Friday": 20.5,
+    "Saturday": 44.5,
+    "Sunday": 20.6
+  },
+  "wait_weekday_avg_others": 18.0,
+  "avg_wait_min": 19.3,
+  "top_wait_doctors": [
+    {
+      "doctor": "Dr. Siddharth Reddy",
+      "department": "Dermatology",
+      "hospital": "CareWell Koramangala",
+      "doctor_avg_wait": 37.7,
+      "hospital_avg_wait": 25.2
+    },
+    {
+      "doctor": "Dr. Priya Sharma",
+      "department": "General Medicine",
+      "hospital": "CareWell Koramangala",
+      "doctor_avg_wait": 35.2,
+      "hospital_avg_wait": 25.2
+    },
+    {
+      "doctor": "Dr. Nikhil Bansal",
+      "department": "Pediatrics",
+      "hospital": "CareWell Banjara Hills",
+      "doctor_avg_wait": 31.7,
+      "hospital_avg_wait": 18.7
+    },
+    {
+      "doctor": "Dr. Gurpreet Tiwari",
+      "department": "Pediatrics",
+      "hospital": "CareWell Koramangala",
+      "doctor_avg_wait": 28.4,
+      "hospital_avg_wait": 25.2
+    },
+    {
+      "doctor": "Dr. Pallavi Bansal",
+      "department": "Orthopedics",
+      "hospital": "CareWell Banjara Hills",
+      "doctor_avg_wait": 28.0,
+      "hospital_avg_wait": 18.7
+    }
+  ],
+  "readmission_by_dept": {
+    "Cardiology": 16.1,
+    "General Medicine": 11.9,
+    "Orthopedics": 10.1,
+    "Dermatology": 8.3,
+    "ENT": 8.2,
+    "Pediatrics": 8.1,
+    "Obstetrics & Gynecology": 7.9
+  },
+  "alos_by_dept": {
+    "Orthopedics": 5.31,
+    "Cardiology": 4.97,
+    "General Medicine": 3.66,
+    "Obstetrics & Gynecology": 3.58,
+    "Pediatrics": 2.9,
+    "ENT": 2.37,
+    "Dermatology": 1.9
+  },
+  "alos_overall": 4.06,
+  "insurers": [
+    {
+      "insurer": "Care Health",
+      "claims": 3744,
+      "approved_pct": 60.3,
+      "rejected_pct": 20.2,
+      "median_settlement_days": 16.0,
+      "top_rejection_reason": "Pre-authorisation not obtained"
+    },
+    {
+      "insurer": "Star Health",
+      "claims": 7649,
+      "approved_pct": 72.0,
+      "rejected_pct": 7.4,
+      "median_settlement_days": 12.0,
+      "top_rejection_reason": "Policy waiting period"
+    },
+    {
+      "insurer": "Niva Bupa",
+      "claims": 3645,
+      "approved_pct": 72.3,
+      "rejected_pct": 6.9,
+      "median_settlement_days": 14.0,
+      "top_rejection_reason": "Documents incomplete"
+    },
+    {
+      "insurer": "ICICI Lombard",
+      "claims": 4372,
+      "approved_pct": 71.3,
+      "rejected_pct": 6.5,
+      "median_settlement_days": 26.0,
+      "top_rejection_reason": "Policy waiting period"
+    },
+    {
+      "insurer": "HDFC ERGO",
+      "claims": 5484,
+      "approved_pct": 73.7,
+      "rejected_pct": 6.3,
+      "median_settlement_days": 9.0,
+      "top_rejection_reason": "Policy waiting period"
+    }
+  ],
+  "q15_jan": {
+    "month": "2024-01",
+    "new_patients": 3205,
+    "returned_90d": 978,
+    "return_rate_pct": 30.5
+  },
+  "q15_dec": {
+    "month": "2024-12",
+    "new_patients": 1206,
+    "returned_90d": 311,
+    "return_rate_pct": 25.8
+  },
+  "q9_top": [
+    {
+      "city": "Pune",
+      "patients": 413
+    },
+    {
+      "city": "Bengaluru",
+      "patients": 207
+    },
+    {
+      "city": "Mumbai",
+      "patients": 104
+    }
+  ],
+  "top_doctors_2025": [
+    {
+      "department": "General Medicine",
+      "rnk": 1,
+      "doctor": "Dr. Meera Pillai",
+      "hospital": "CareWell Sector 49",
+      "revenue": 1880404.0
+    },
+    {
+      "department": "Pediatrics",
+      "rnk": 1,
+      "doctor": "Dr. Sana Tiwari",
+      "hospital": "CareWell Kharadi",
+      "revenue": 1010508.0
+    },
+    {
+      "department": "Orthopedics",
+      "rnk": 1,
+      "doctor": "Dr. Farhan Chatterjee",
+      "hospital": "CareWell Indiranagar",
+      "revenue": 1783706.0
+    },
+    {
+      "department": "Cardiology",
+      "rnk": 1,
+      "doctor": "Dr. Anil Das",
+      "hospital": "CareWell Koramangala",
+      "revenue": 2656330.0
+    },
+    {
+      "department": "Dermatology",
+      "rnk": 1,
+      "doctor": "Dr. Siddharth Reddy",
+      "hospital": "CareWell Koramangala",
+      "revenue": 2319629.0
+    },
+    {
+      "department": "Obstetrics & Gynecology",
+      "rnk": 1,
+      "doctor": "Dr. Kavya Shetty",
+      "hospital": "CareWell Sector 49",
+      "revenue": 1300546.0
+    },
+    {
+      "department": "ENT",
+      "rnk": 1,
+      "doctor": "Dr. Yash Bansal",
+      "hospital": "CareWell Koramangala",
+      "revenue": 1076692.0
+    },
+    {
+      "department": "Dental",
+      "rnk": 1,
+      "doctor": "Dr. Yash Gill",
+      "hospital": "CareWell Kharadi",
+      "revenue": 3532958.0
+    }
+  ],
+  "q12_peak": {
+    "day": "2025-09-29",
+    "admissions": "18",
+    "rolling_7d_avg": "10.3"
+  }
+}
