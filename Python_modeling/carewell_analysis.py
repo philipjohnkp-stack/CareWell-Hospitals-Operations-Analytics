@@ -2,7 +2,7 @@
 
 Run from the project folder:  .venv/bin/python -I Python_modeling/carewell_analysis.py
 Writes  Python_modeling/results/CareWell_Analysis_Results.xlsx  (Index + one sheet per question)
-        Python_modeling/results/checkpoints.md                  (every guide check: result vs expected)
+        Python_modeling/results/checkpoints.md                  (every reference check: result vs expected)
         Python_modeling/results/key_numbers.json                (figures used by the memo and the slides)
 """
 import json
@@ -225,14 +225,14 @@ with pd.ExcelWriter(OUT / "CareWell_Analysis_Results.xlsx", engine="xlsxwriter")
 def status(got, exp, k=""):
     if got == exp:
         return "✅ match"
-    if k.startswith("Q14"):   # the guide gives "about" values
+    if k.startswith("Q14"):   # the reference gives "about" values
         return "✅ match (≈)"
     return "⏳ needs full appointments file" if not complete and any(
         s in k for s in ("appointment", "Status", "Duplicate appointment", "DD/MM", "·", "wait", "Q2", "Q3", "Q8", "Q10", "Q11", "No-Show",
                          "Completed OPD", "Q1 ")) else "⚠️ differs"
 
 
-lines = ["| Check | Result | Guide | Status |", "|---|---|---|---|"]
+lines = ["| Check | Result | Expected | Status |", "|---|---|---|---|"]
 for k, (got, exp) in checks.items():
     st = status(got, exp, k)
     if k in ("CP5 OPD Visits",) and not complete and st != "✅ match":

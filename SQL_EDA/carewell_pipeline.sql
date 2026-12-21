@@ -1,10 +1,10 @@
 /* =====================================================================================================
-   CareWell Hospitals – Operations Analytics · student_workbook.sql  (SQL Server 2022+, database carewell)
+   CareWell Hospitals – Operations Analytics · carewell_pipeline.sql  (SQL Server 2022+, database carewell)
    Parts 2–4: profiling and cleaning, the COO's 15 questions, and the 7 reporting views for Power BI.
 
    STATUS: written for SSMS, not yet run (there is no SQL Server on the Mac where it was written).
    Every rule here is also implemented in Python_modeling/carewell_clean.py and carewell_analysis.py;
-   the "Result" comments are the values that Python produces on the current data, next to the guide's check.
+   the "Result" comments are the values that Python produces on the current data, next to the expected check.
    Dataset/raw_appointments.xlsx is incomplete (90,610 of 115,267 rows, almost no No-Show / Cancelled rows),
    so checks marked [needs full appointments file] will only match after the original file is re-imported.
 

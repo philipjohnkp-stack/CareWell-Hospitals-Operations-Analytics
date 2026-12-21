@@ -240,8 +240,8 @@ text(s, Inches(1.15), Inches(6.2), Inches(11), Inches(0.4), "8 hospitals · 7 ci
 
 # 2 data quality
 chk = (RES / "checkpoints.md").read_text()
-s = slide("Data we can trust", "12 planted data problems found and fixed before any number was reported",
-          notes="Every clean table is reconciled to the guide's Checkpoint 2. The appointments extract is incomplete; outpatient visits and revenue are rebuilt from invoices.")
+s = slide("Data we can trust", "Seven kinds of data-quality problem found and fixed before any number was reported",
+          notes="Every clean table is reconciled to the reference Checkpoint 2. The appointments extract is incomplete; outpatient visits and revenue are rebuilt from invoices.")
 table(s, [["Clean table", "Fix applied", "Rows"], ["patients", "600 duplicate registrations merged", "40,000"],
           ["admissions", "patient IDs remapped to the master", "33,062"], ["invoices", "420 totals rebuilt · 35 discounts · 45 orphans", "132,602"],
           ["insurance_claims", "11 claims of orphan invoices dropped", "24,894"], ["OPD visits", "60 swapped times · mixed date formats", f"{k['opd_visits_total']:,}"]],
@@ -251,7 +251,7 @@ if partial:
          "completed visits in the appointments extract (of 99,684). The other "
          f"{k['opd_visits_total'] - k['completed_visits_in_file']:,} are rebuilt from invoices; no-show analysis waits for the full file.",
          accent=True, big_size=28)
-text(s, L, Inches(5.95), Inches(8.4), Inches(0.8), f"{chk.count('✅')} of {sum(l.startswith('| ') for l in chk.splitlines()) - 1} guide checks match; the rest need the complete appointments file.", 14)
+text(s, L, Inches(5.95), Inches(8.4), Inches(0.8), f"{chk.count('✅')} of {sum(l.startswith('| ') for l in chk.splitlines()) - 1} reference checks match; the rest need the complete appointments file.", 14)
 
 # 3 KPIs
 s = slide("2025 at a glance", f"Revenue up {cp5['Revenue YoY %']}% with stable inpatient quality",

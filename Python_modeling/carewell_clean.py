@@ -4,7 +4,7 @@ Shared by Power_BI/build_powerbi_data.py and Python_modeling/carewell_analysis.p
     from carewell_clean import load_clean
     t = load_clean()          # dict of clean tables + t["checks"] + t["appts_complete"]
 
-Incomplete appointments file: the guide's raw_appointments has 115,267 rows. When Dataset/raw_appointments.xlsx
+Incomplete appointments file: the full raw_appointments has 115,267 rows. When Dataset/raw_appointments.xlsx
 has fewer, (1) an OPD invoice only counts as an orphan when its appointment_id is above the highest id in the
 file (the 45 real orphans are A115028+), and (2) billed visits missing from the file are rebuilt from their
 invoice in `opd_visits` (source = "invoice only": date = invoice date, doctor and department unknown).

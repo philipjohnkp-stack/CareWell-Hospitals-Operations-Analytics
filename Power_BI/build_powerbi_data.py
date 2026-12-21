@@ -1,6 +1,6 @@
 """Build the 7 star-schema views of Part 4 as Excel tables for Power BI (Part 5).
 
-The guide builds these in SQL Server; this script applies the same Part 2 cleaning rules
+The SQL pipeline builds these in SQL Server; this script applies the same Part 2 cleaning rules
 (Python_modeling/carewell_clean.py) and Part 4 view definitions in pandas, so Power BI in the browser can import one workbook.
 
 Run from the project folder:  .venv/bin/python -I Power_BI/build_powerbi_data.py
@@ -50,7 +50,7 @@ if len(inv_only):
         "source": "invoice only"})], ignore_index=True)
 
 # readmitted_30d: next admission of the same patient (LEAD) within 30 days (30 x 24 h) of this discharge;
-# measured on the timestamps, which reproduces the guide's checks (Q6 Cardiology 16.1%, Checkpoint 5 10.7%)
+# measured on the timestamps, which reproduces the expected checks (Q6 Cardiology 16.1%, Checkpoint 5 10.7%)
 ad = admissions.sort_values(["patient_id", "admit_datetime", "admission_id"]).copy()
 ad["next_admit_datetime"] = ad.groupby("patient_id").admit_datetime.shift(-1)
 within_30 = (ad.next_admit_datetime - ad.discharge_datetime) <= pd.Timedelta(days=30)
@@ -109,7 +109,7 @@ with pd.ExcelWriter(OUT, engine="xlsxwriter", datetime_format="yyyy-mm-dd", date
                                                            "columns": [{"header": c} for c in df.columns]})
         ws.set_column(0, len(df.columns) - 1, 16)
 
-print(f"{'Check':45} {'Result':>12} {'Guide':>10}")
+print(f"{'Check':45} {'Result':>12} {'Expected':>10}")
 for k, (got, exp) in checks.items():
     print(f"{k:45} {got:>12} {exp:>10}  {'OK' if got == exp else 'differs'}")
 print("written:", OUT.relative_to(ROOT), {k: len(v) for k, v in views.items()})

@@ -1,4 +1,4 @@
-| Check | Result | Guide | Status |
+| Check | Result | Expected | Status |
 |---|---|---|---|
 | Rows in raw_appointments | 90,610 | 115,267 | ⏳ needs full appointments file |
 | Duplicate patient registrations merged | 600 | 600 | ✅ match |

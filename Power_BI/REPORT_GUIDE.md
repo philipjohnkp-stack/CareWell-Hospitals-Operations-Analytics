@@ -1,7 +1,7 @@
 # CareWell – Power BI Report Build Guide (`CareWell_Board_Review.pbix`)
 
 Source: `Power_BI/CareWell_PowerBI_Data.xlsx`, built by `Power_BI/build_powerbi_data.py` from the same cleaning rules as
-`SQL_EDA/student_workbook.sql` (Parts 2 and 4). Rebuild it first:
+`SQL_EDA/carewell_pipeline.sql` (Parts 2 and 4). Rebuild it first:
 
 ```bash
 .venv/bin/python -I Power_BI/build_powerbi_data.py
@@ -138,7 +138,7 @@ with `[hospital_name] = "CareWell Koramangala"` on Hospital (**Modeling → Mana
 
 ## 5. Checkpoint 5 (Year = 2025, no hospital selected)
 
-| Card | Guide | This data | |
+| Card | Expected | This data | |
 |---|---|---|---|
 | Total Revenue | ₹245.14 Cr (₹2,45,13,60,418) | ₹245.14 Cr | ✅ |
 | Revenue YoY % | 16.2% | 16.2% | ✅ |
